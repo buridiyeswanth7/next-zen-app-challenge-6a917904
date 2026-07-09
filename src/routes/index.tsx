@@ -247,15 +247,9 @@ function Index() {
               <li>• Payment (via QR) + Transaction ID</li>
               <li>• Screenshot of Payment</li>
             </ul>
-            <a
-              href={GOOGLE_FORM_URL || "#"}
-              onClick={handleRegister}
-              target={GOOGLE_FORM_URL ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="neon-btn inline-block mt-6"
-            >
+            <RegisterButton disabled={registrationClosed} className="neon-btn inline-block mt-6">
               Open Registration Form
-            </a>
+            </RegisterButton>
           </div>
 
           <div className="p-8 rounded-2xl neon-border-green bg-card/40">
