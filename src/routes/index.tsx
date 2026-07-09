@@ -1,24 +1,278 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const GOOGLE_FORM_URL = "https://forms.gle/your-form-link-here";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Nxt-Zen App Challenge — Coding Hackathon | Aug 8–9, 2026" },
+      {
+        name: "description",
+        content:
+          "Nxt-Zen App Challenge: two-day coding hackathon on August 8 & 9, 2026. Team of 3, ₹500 fee including meals. Prizes up to ₹20,000. Presented by Dept. of CSE(DS).",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
+    <div className="min-h-screen grid-bg">
+      {/* NAV */}
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-background/70 border-b border-border">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-md neon-border-pink flex items-center justify-center font-display font-bold neon-text-pink">
+              NZ
+            </div>
+            <div className="hidden sm:block">
+              <div className="font-display text-lg font-bold neon-text-cyan tracking-wider">
+                Nxt-Zen App Challenge
+              </div>
+              <div className="text-xs text-muted-foreground uppercase tracking-widest">
+                Hackathon · 2026
+              </div>
+            </div>
+          </div>
+          <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="neon-btn text-sm">
+            Register
+          </a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="max-w-7xl mx-auto px-6 pt-16 pb-20">
+        <div className="grid lg:grid-cols-[1fr_auto] gap-10 items-start">
+          <div>
+            <div className="inline-block px-3 py-1 rounded-full neon-border-purple text-xs uppercase tracking-widest mb-6 animate-pulse-glow">
+              Presented by Dept. of Computer Science & Data Science · CSE(DS)
+            </div>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-black leading-tight">
+              <span className="neon-text-pink">Nxt-Zen</span>{" "}
+              <span className="neon-text-cyan">App</span>{" "}
+              <span className="neon-text-green">Challenge</span>
+            </h1>
+            <p className="mt-6 text-xl text-muted-foreground max-w-2xl">
+              A 48-hour coding hackathon where the next generation of builders ship real apps.
+              Bring your ideas. Bring your team. Bring the code.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <div className="px-5 py-3 rounded-lg neon-border-cyan">
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">Date</div>
+                <div className="font-display text-xl neon-text-cyan">Aug 8 & 9, 2026</div>
+              </div>
+              <div className="px-5 py-3 rounded-lg neon-border-green">
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">Team Size</div>
+                <div className="font-display text-xl neon-text-green">3 Members (Mandatory)</div>
+              </div>
+              <div className="px-5 py-3 rounded-lg neon-border-pink">
+                <div className="text-xs uppercase tracking-widest text-muted-foreground">Team Fee</div>
+                <div className="font-display text-xl neon-text-pink">₹500</div>
+                <div className="text-[10px] text-muted-foreground">Incl. Snacks, Dinner & Breakfast</div>
+              </div>
+            </div>
+            <div className="mt-8">
+              <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="neon-btn inline-block">
+                Register Your Team →
+              </a>
+            </div>
+          </div>
+
+          {/* Side badge */}
+          <aside className="hidden lg:flex flex-col items-center justify-center p-6 rounded-2xl neon-border-purple bg-card/40 min-w-[220px]">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">Event</div>
+            <div className="mt-2 font-display text-2xl text-center neon-text-purple leading-tight">
+              Nxt-Zen<br/>App<br/>Challenge
+            </div>
+            <div className="mt-4 h-px w-full bg-border" />
+            <div className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">Powered by</div>
+            <div className="mt-1 text-sm font-semibold text-center neon-text-cyan">Dept. of CSE(DS)</div>
+          </aside>
+        </div>
+      </section>
+
+      {/* PRIZES */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <h2 className="font-display text-4xl font-black text-center mb-2">
+          <span className="neon-text-yellow">Prize Pool</span>
+        </h2>
+        <p className="text-center text-muted-foreground mb-12 uppercase tracking-widest text-sm">
+          Total worth ₹35,000
+        </p>
+        <div className="grid md:grid-cols-3 gap-6">
+          <PrizeCard place="2nd" amount="₹10,000" color="cyan" order="md:order-1" />
+          <PrizeCard place="1st" amount="₹20,000" color="yellow" featured order="md:order-2" />
+          <PrizeCard place="3rd" amount="₹5,000" color="pink" order="md:order-3" />
+        </div>
+      </section>
+
+      {/* REGISTRATION DETAILS */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid lg:grid-cols-2 gap-8">
+          <div className="p-8 rounded-2xl neon-border-cyan bg-card/40">
+            <h3 className="font-display text-2xl neon-text-cyan mb-4">Registration</h3>
+            <p className="text-muted-foreground mb-6">
+              Fill out the official Google Form. One submission per team — once registered, entries
+              cannot be edited. Duplicate teams will be rejected automatically.
+            </p>
+            <ul className="space-y-2 text-sm">
+              <li>• Team Name</li>
+              <li>• College Name</li>
+              <li>• Team Members' Names</li>
+              <li>• Roll Numbers / IDs</li>
+              <li>• Team Lead Contact Number</li>
+              <li>• Payment (via QR) + Transaction ID</li>
+              <li>• Screenshot of Payment</li>
+            </ul>
+            <a
+              href={GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neon-btn inline-block mt-6"
+            >
+              Open Registration Form
+            </a>
+          </div>
+
+          <div className="p-8 rounded-2xl neon-border-green bg-card/40">
+            <h3 className="font-display text-2xl neon-text-green mb-4">Rules & Info</h3>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li>
+                <span className="text-foreground font-semibold">Duration:</span> 48 hours,
+                August 8 & 9, 2026
+              </li>
+              <li>
+                <span className="text-foreground font-semibold">Team Size:</span> Exactly 3 members
+                — no exceptions
+              </li>
+              <li>
+                <span className="text-foreground font-semibold">Fee:</span> ₹500 per team, includes
+                snacks, dinner & breakfast
+              </li>
+              <li>
+                <span className="text-foreground font-semibold">Submission:</span> Registrations are
+                final. No edits after submit.
+              </li>
+              <li>
+                <span className="text-foreground font-semibold">Payment:</span> Scan the QR shown in
+                the form and upload transaction ID + screenshot.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* COORDINATORS */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <h2 className="font-display text-3xl font-black text-center mb-12">
+          <span className="neon-text-purple">Coordinators</span>
+        </h2>
+
+        <div className="mb-10">
+          <h3 className="font-display text-xl neon-text-cyan text-center mb-6 uppercase tracking-widest">
+            Faculty Coordinators
+          </h3>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {[
+              "Lahari Chowdary Sankranti",
+              "M. Siva Santosh",
+              "B. Vasu Devarao",
+            ].map((n) => (
+              <div key={n} className="p-5 rounded-xl neon-border-cyan bg-card/40 text-center">
+                <div className="font-display text-lg neon-text-cyan">{n}</div>
+                <div className="text-xs text-muted-foreground mt-1 uppercase tracking-widest">
+                  Faculty
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-display text-xl neon-text-pink text-center mb-6 uppercase tracking-widest">
+            Student Coordinators
+          </h3>
+          <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            {["D. Tarun Kumar", "B. Bhavitha"].map((n) => (
+              <div key={n} className="p-5 rounded-xl neon-border-pink bg-card/40 text-center">
+                <div className="font-display text-lg neon-text-pink">{n}</div>
+                <div className="text-xs text-muted-foreground mt-1 uppercase tracking-widest">
+                  Student Lead
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h2 className="font-display text-4xl sm:text-5xl font-black mb-4">
+          <span className="neon-text-green">Ready to build?</span>
+        </h2>
+        <p className="text-muted-foreground mb-8 text-lg">
+          Registrations close soon. Lock in your team of 3 now.
+        </p>
+        <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="neon-btn text-lg">
+          Register Now
+        </a>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-border mt-10">
+        <div className="max-w-7xl mx-auto px-6 py-8 text-center text-sm text-muted-foreground">
+          <div className="font-display neon-text-cyan text-base mb-2">
+            Presented by Dept. of Computer Science & Data Science · CSE(DS)
+          </div>
+          © 2026 Nxt-Zen App Challenge. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function PrizeCard({
+  place,
+  amount,
+  color,
+  featured,
+  order,
+}: {
+  place: string;
+  amount: string;
+  color: "yellow" | "cyan" | "pink";
+  featured?: boolean;
+  order?: string;
+}) {
+  const border =
+    color === "yellow"
+      ? "neon-border-purple"
+      : color === "cyan"
+      ? "neon-border-cyan"
+      : "neon-border-pink";
+  const text =
+    color === "yellow"
+      ? "neon-text-yellow"
+      : color === "cyan"
+      ? "neon-text-cyan"
+      : "neon-text-pink";
+  return (
     <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+      className={`p-8 rounded-2xl bg-card/40 text-center ${border} ${order ?? ""} ${
+        featured ? "md:scale-110 md:-translate-y-2" : ""
+      }`}
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+      <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+        {featured ? "Winner" : place + " Place"}
+      </div>
+      <div className={`font-display text-3xl mt-2 ${text}`}>{place}</div>
+      <div className={`font-display text-5xl font-black mt-4 ${text}`}>{amount}</div>
+      {featured && (
+        <div className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
+          🏆 Champion Team
+        </div>
+      )}
     </div>
   );
 }
