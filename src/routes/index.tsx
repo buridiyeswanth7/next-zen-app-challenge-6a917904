@@ -134,6 +134,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const now = useCountdown();
+  const phase: Phase = now === null ? "before" : getPhase(now);
+  const registrationClosed = phase === "ended";
+  const countdownTarget = phase === "before" ? EVENT_START : EVENT_END;
   return (
     <div className="min-h-screen grid-bg">
       {/* NAV */}
