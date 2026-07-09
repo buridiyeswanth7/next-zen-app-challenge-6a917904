@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 // TODO: Replace with your actual Google Form URL once created.
 const GOOGLE_FORM_URL = "";
 
-// Event window (IST = UTC+05:30). Aug 8 2026 09:00 IST → Aug 9 2026 09:00 IST.
-const EVENT_START = new Date("2026-08-08T03:30:00Z").getTime();
-const EVENT_END = new Date("2026-08-09T03:30:00Z").getTime();
+// Event window (IST = UTC+05:30). Aug 8 2026 14:00 IST (2pm) → Aug 9 2026 14:00 IST.
+const EVENT_START = new Date("2026-08-08T08:30:00Z").getTime();
+const EVENT_END = new Date("2026-08-09T08:30:00Z").getTime();
 
 type Phase = "before" | "live" | "ended";
 
