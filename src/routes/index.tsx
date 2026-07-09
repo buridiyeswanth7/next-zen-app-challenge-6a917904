@@ -1,15 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const GOOGLE_FORM_URL = "https://forms.gle/your-form-link-here";
+// TODO: Replace with your actual Google Form URL once created.
+const GOOGLE_FORM_URL = "";
+
+function handleRegister(e: React.MouseEvent) {
+  if (!GOOGLE_FORM_URL) {
+    e.preventDefault();
+    alert(
+      "Registration form link will be shared soon. Please check back later or contact the coordinators."
+    );
+  }
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nxt-Zen App Challenge — Coding Hackathon | Aug 8–9, 2026" },
+      { title: "Nxt-Zen App Challenge — 24hr Coding Hackathon | Aug 8–9, 2026" },
       {
         name: "description",
         content:
-          "Nxt-Zen App Challenge: two-day coding hackathon on August 8 & 9, 2026. Team of 3, ₹500 fee including meals. Prizes up to ₹20,000. Presented by Dept. of CSE(DS).",
+          "Nxt-Zen App Challenge: 24-hour coding hackathon on August 8 & 9, 2026. Team of 3, ₹500 fee including meals. Prizes up to ₹20,000.",
       },
     ],
   }),
@@ -35,7 +45,13 @@ function Index() {
               </div>
             </div>
           </div>
-          <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="neon-btn text-sm">
+          <a
+            href={GOOGLE_FORM_URL || "#"}
+            onClick={handleRegister}
+            target={GOOGLE_FORM_URL ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            className="neon-btn text-sm"
+          >
             Register
           </a>
         </div>
@@ -46,7 +62,7 @@ function Index() {
         <div className="grid lg:grid-cols-[1fr_auto] gap-10 items-start">
           <div>
             <div className="inline-block px-3 py-1 rounded-full neon-border-purple text-xs uppercase tracking-widest mb-6 animate-pulse-glow">
-              Presented by Dept. of Computer Science & Data Science · CSE(DS)
+              24 Hour Coding Hackathon
             </div>
             <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-black leading-tight">
               <span className="neon-text-pink">Nxt-Zen</span>{" "}
@@ -54,7 +70,7 @@ function Index() {
               <span className="neon-text-green">Challenge</span>
             </h1>
             <p className="mt-6 text-xl text-muted-foreground max-w-2xl">
-              A 48-hour coding hackathon where the next generation of builders ship real apps.
+              A 24-hour coding hackathon where the next generation of builders ship real apps.
               Bring your ideas. Bring your team. Bring the code.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -73,7 +89,13 @@ function Index() {
               </div>
             </div>
             <div className="mt-8">
-              <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="neon-btn inline-block">
+              <a
+                href={GOOGLE_FORM_URL || "#"}
+                onClick={handleRegister}
+                target={GOOGLE_FORM_URL ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="neon-btn inline-block"
+              >
                 Register Your Team →
               </a>
             </div>
@@ -86,8 +108,8 @@ function Index() {
               Nxt-Zen<br/>App<br/>Challenge
             </div>
             <div className="mt-4 h-px w-full bg-border" />
-            <div className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">Powered by</div>
-            <div className="mt-1 text-sm font-semibold text-center neon-text-cyan">Dept. of CSE(DS)</div>
+            <div className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">Duration</div>
+            <div className="mt-1 text-sm font-semibold text-center neon-text-cyan">24 Hours</div>
           </aside>
         </div>
       </section>
@@ -101,9 +123,9 @@ function Index() {
           Total worth ₹35,000
         </p>
         <div className="grid md:grid-cols-3 gap-6">
-          <PrizeCard place="2nd" amount="₹10,000" color="cyan" order="md:order-1" />
-          <PrizeCard place="1st" amount="₹20,000" color="yellow" featured order="md:order-2" />
-          <PrizeCard place="3rd" amount="₹5,000" color="pink" order="md:order-3" />
+          <PrizeCard place="1st" amount="₹20,000" color="yellow" featured />
+          <PrizeCard place="2nd" amount="₹10,000" color="cyan" />
+          <PrizeCard place="3rd" amount="₹5,000" color="pink" />
         </div>
       </section>
 
@@ -126,8 +148,9 @@ function Index() {
               <li>• Screenshot of Payment</li>
             </ul>
             <a
-              href={GOOGLE_FORM_URL}
-              target="_blank"
+              href={GOOGLE_FORM_URL || "#"}
+              onClick={handleRegister}
+              target={GOOGLE_FORM_URL ? "_blank" : undefined}
               rel="noopener noreferrer"
               className="neon-btn inline-block mt-6"
             >
@@ -139,7 +162,7 @@ function Index() {
             <h3 className="font-display text-2xl neon-text-green mb-4">Rules & Info</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
-                <span className="text-foreground font-semibold">Duration:</span> 48 hours,
+                <span className="text-foreground font-semibold">Duration:</span> 24 hours,
                 August 8 & 9, 2026
               </li>
               <li>
@@ -214,7 +237,13 @@ function Index() {
         <p className="text-muted-foreground mb-8 text-lg">
           Registrations close soon. Lock in your team of 3 now.
         </p>
-        <a href={GOOGLE_FORM_URL} target="_blank" rel="noopener noreferrer" className="neon-btn text-lg">
+        <a
+          href={GOOGLE_FORM_URL || "#"}
+          onClick={handleRegister}
+          target={GOOGLE_FORM_URL ? "_blank" : undefined}
+          rel="noopener noreferrer"
+          className="neon-btn text-lg"
+        >
           Register Now
         </a>
       </section>
@@ -223,7 +252,7 @@ function Index() {
       <footer className="border-t border-border mt-10">
         <div className="max-w-7xl mx-auto px-6 py-8 text-center text-sm text-muted-foreground">
           <div className="font-display neon-text-cyan text-base mb-2">
-            Presented by Dept. of Computer Science & Data Science · CSE(DS)
+            Nxt-Zen App Challenge
           </div>
           © 2026 Nxt-Zen App Challenge. All rights reserved.
         </div>
@@ -237,13 +266,11 @@ function PrizeCard({
   amount,
   color,
   featured,
-  order,
 }: {
   place: string;
   amount: string;
   color: "yellow" | "cyan" | "pink";
   featured?: boolean;
-  order?: string;
 }) {
   const border =
     color === "yellow"
@@ -259,7 +286,7 @@ function PrizeCard({
       : "neon-text-pink";
   return (
     <div
-      className={`p-8 rounded-2xl bg-card/40 text-center ${border} ${order ?? ""} ${
+      className={`p-8 rounded-2xl bg-card/40 text-center ${border} ${
         featured ? "md:scale-110 md:-translate-y-2" : ""
       }`}
     >
