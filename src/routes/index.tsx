@@ -156,15 +156,9 @@ function Index() {
               </div>
             </div>
           </div>
-          <a
-            href={GOOGLE_FORM_URL || "#"}
-            onClick={handleRegister}
-            target={GOOGLE_FORM_URL ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className="neon-btn text-sm"
-          >
+          <RegisterButton disabled={registrationClosed} className="neon-btn text-sm">
             Register
-          </a>
+          </RegisterButton>
         </div>
       </header>
 
