@@ -331,15 +331,9 @@ function Index() {
         <p className="text-muted-foreground mb-8 text-lg">
           Registrations close soon. Lock in your team of 3 now.
         </p>
-        <a
-          href={GOOGLE_FORM_URL || "#"}
-          onClick={handleRegister}
-          target={GOOGLE_FORM_URL ? "_blank" : undefined}
-          rel="noopener noreferrer"
-          className="neon-btn text-lg"
-        >
+        <RegisterButton disabled={registrationClosed} className="neon-btn text-lg">
           Register Now
-        </a>
+        </RegisterButton>
       </section>
 
       {/* FOOTER */}
