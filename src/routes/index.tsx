@@ -193,16 +193,11 @@ function Index() {
                 <div className="text-[10px] text-muted-foreground">Incl. Snacks, Dinner & Breakfast</div>
               </div>
             </div>
-            <div className="mt-8">
-              <a
-                href={GOOGLE_FORM_URL || "#"}
-                onClick={handleRegister}
-                target={GOOGLE_FORM_URL ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="neon-btn inline-block"
-              >
+            <div className="mt-8 flex flex-wrap items-stretch gap-4">
+              <CountdownDisplay phase={phase} target={countdownTarget} />
+              <RegisterButton disabled={registrationClosed} className="neon-btn inline-block">
                 Register Your Team →
-              </a>
+              </RegisterButton>
             </div>
           </div>
 
