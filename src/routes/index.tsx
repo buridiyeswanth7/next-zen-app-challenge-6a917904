@@ -1,15 +1,122 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 // TODO: Replace with your actual Google Form URL once created.
 const GOOGLE_FORM_URL = "";
 
-function handleRegister(e: React.MouseEvent) {
+// Event window (IST = UTC+05:30). Aug 8 2026 09:00 IST → Aug 9 2026 09:00 IST.
+const EVENT_START = new Date("2026-08-08T03:30:00Z").getTime();
+const EVENT_END = new Date("2026-08-09T03:30:00Z").getTime();
+
+type Phase = "before" | "live" | "ended";
+
+function getPhase(now: number): Phase {
+  if (now < EVENT_START) return "before";
+  if (now < EVENT_END) return "live";
+  return "ended";
+}
+
+function useCountdown() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
+
+function formatDelta(ms: number) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(s / 86400);
+  const hours = Math.floor((s % 86400) / 3600);
+  const minutes = Math.floor((s % 3600) / 60);
+  const seconds = s % 60;
+  return { days, hours, minutes, seconds };
+}
+
+function handleRegister(e: React.MouseEvent, disabled: boolean) {
+  if (disabled) {
+    e.preventDefault();
+    return;
+  }
   if (!GOOGLE_FORM_URL) {
     e.preventDefault();
     alert(
       "Registration form link will be shared soon. Please check back later or contact the coordinators."
     );
   }
+}
+
+function RegisterButton({
+  children,
+  className = "neon-btn",
+  disabled,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  disabled: boolean;
+}) {
+  if (disabled) {
+    return (
+      <span
+        aria-disabled="true"
+        className={`${className} opacity-40 cursor-not-allowed pointer-events-none`}
+        title="Registration closed — event has ended"
+      >
+        {children}
+      </span>
+    );
+  }
+  return (
+    <a
+      href={GOOGLE_FORM_URL || "#"}
+      onClick={(e) => handleRegister(e, false)}
+      target={GOOGLE_FORM_URL ? "_blank" : undefined}
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+function CountdownDisplay({ phase, target }: { phase: Phase; target: number }) {
+  const now = useCountdown();
+  if (now === null) {
+    // SSR / pre-hydration placeholder
+    return (
+      <div className="px-5 py-3 rounded-lg neon-border-purple">
+        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+          Countdown
+        </div>
+        <div className="font-display text-xl neon-text-purple">Loading…</div>
+      </div>
+    );
+  }
+  if (phase === "ended") {
+    return (
+      <div className="px-5 py-3 rounded-lg neon-border-pink">
+        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+          Status
+        </div>
+        <div className="font-display text-xl neon-text-pink">Registrations Closed</div>
+      </div>
+    );
+  }
+  const { days, hours, minutes, seconds } = formatDelta(target - now);
+  const label = phase === "before" ? "Starts In" : "Ends In";
+  const colorText = phase === "before" ? "neon-text-purple" : "neon-text-green";
+  const colorBorder = phase === "before" ? "neon-border-purple" : "neon-border-green";
+  return (
+    <div className={`px-5 py-3 rounded-lg ${colorBorder}`}>
+      <div className="text-xs uppercase tracking-widest text-muted-foreground">{label}</div>
+      <div className={`font-display text-xl ${colorText} tabular-nums`}>
+        {days}d : {String(hours).padStart(2, "0")}h :{" "}
+        {String(minutes).padStart(2, "0")}m : {String(seconds).padStart(2, "0")}s
+      </div>
+    </div>
+  );
 }
 
 export const Route = createFileRoute("/")({
@@ -27,6 +134,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const now = useCountdown();
+  const phase: Phase = now === null ? "before" : getPhase(now);
+  const registrationClosed = phase === "ended";
+  const countdownTarget = phase === "before" ? EVENT_START : EVENT_END;
   return (
     <div className="min-h-screen grid-bg">
       {/* NAV */}
@@ -45,15 +156,9 @@ function Index() {
               </div>
             </div>
           </div>
-          <a
-            href={GOOGLE_FORM_URL || "#"}
-            onClick={handleRegister}
-            target={GOOGLE_FORM_URL ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className="neon-btn text-sm"
-          >
+          <RegisterButton disabled={registrationClosed} className="neon-btn text-sm">
             Register
-          </a>
+          </RegisterButton>
         </div>
       </header>
 
@@ -88,16 +193,11 @@ function Index() {
                 <div className="text-[10px] text-muted-foreground">Incl. Snacks, Dinner & Breakfast</div>
               </div>
             </div>
-            <div className="mt-8">
-              <a
-                href={GOOGLE_FORM_URL || "#"}
-                onClick={handleRegister}
-                target={GOOGLE_FORM_URL ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="neon-btn inline-block"
-              >
+            <div className="mt-8 flex flex-wrap items-stretch gap-4">
+              <CountdownDisplay phase={phase} target={countdownTarget} />
+              <RegisterButton disabled={registrationClosed} className="neon-btn inline-block">
                 Register Your Team →
-              </a>
+              </RegisterButton>
             </div>
           </div>
 
@@ -147,15 +247,9 @@ function Index() {
               <li>• Payment (via QR) + Transaction ID</li>
               <li>• Screenshot of Payment</li>
             </ul>
-            <a
-              href={GOOGLE_FORM_URL || "#"}
-              onClick={handleRegister}
-              target={GOOGLE_FORM_URL ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="neon-btn inline-block mt-6"
-            >
+            <RegisterButton disabled={registrationClosed} className="neon-btn inline-block mt-6">
               Open Registration Form
-            </a>
+            </RegisterButton>
           </div>
 
           <div className="p-8 rounded-2xl neon-border-green bg-card/40">
@@ -237,15 +331,9 @@ function Index() {
         <p className="text-muted-foreground mb-8 text-lg">
           Registrations close soon. Lock in your team of 3 now.
         </p>
-        <a
-          href={GOOGLE_FORM_URL || "#"}
-          onClick={handleRegister}
-          target={GOOGLE_FORM_URL ? "_blank" : undefined}
-          rel="noopener noreferrer"
-          className="neon-btn text-lg"
-        >
+        <RegisterButton disabled={registrationClosed} className="neon-btn text-lg">
           Register Now
-        </a>
+        </RegisterButton>
       </section>
 
       {/* FOOTER */}
