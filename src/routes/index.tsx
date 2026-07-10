@@ -331,7 +331,6 @@ function Index() {
               </div>
             </div>
             <div className="mt-8 flex flex-wrap items-stretch gap-4">
-              <CountdownDisplay phase={phase} target={countdownTarget} />
               <RegisterButton disabled={registrationClosed} className="neon-btn inline-block">
                 Register Your Team →
               </RegisterButton>
