@@ -162,6 +162,23 @@ function Index() {
         </div>
       </header>
 
+      {/* PRESENTED BY */}
+      <section className="max-w-7xl mx-auto px-6 pt-10">
+        <div className="flex justify-center">
+          <div className="relative px-8 py-5 rounded-2xl neon-border-cyan bg-card/50 backdrop-blur-sm text-center animate-pulse-glow">
+            <div className="text-[10px] sm:text-xs uppercase tracking-[0.4em] text-muted-foreground mb-2">
+              Presented By
+            </div>
+            <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-black neon-text-cyan leading-tight">
+              Computer Science
+            </div>
+            <div className="font-display text-lg sm:text-xl lg:text-2xl font-bold neon-text-pink mt-1 tracking-wider">
+              (Data Science)
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* HERO */}
       <section className="max-w-7xl mx-auto px-6 pt-16 pb-20">
         <div className="grid lg:grid-cols-[1fr_auto] gap-10 items-start">
