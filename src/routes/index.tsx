@@ -162,57 +162,58 @@ function Index() {
         </div>
       </header>
 
-      {/* PRESENTED BY */}
-      <section className="max-w-7xl mx-auto px-6 pt-12">
-        <div className="flex justify-center">
-          <div className="relative px-6 sm:px-12 py-8 sm:py-10 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center animate-float overflow-hidden anime-aura">
-            {/* animated gradient sweep */}
-            <div className="pointer-events-none absolute inset-0 opacity-50 animate-gradient-sweep"
+      {/* PRESENTED BY + COUNTDOWN */}
+      <section className="max-w-7xl mx-auto px-6 pt-10">
+        <div className="flex flex-col lg:flex-row items-stretch justify-center gap-6">
+          {/* Presented By */}
+          <div className="relative flex-1 max-w-2xl px-5 sm:px-10 py-6 sm:py-7 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center overflow-hidden anime-aura">
+            <div className="pointer-events-none absolute inset-0 opacity-40 animate-gradient-sweep"
               style={{
                 background:
                   "linear-gradient(120deg, transparent 0%, oklch(0.72 0.32 340 / 0.3) 25%, oklch(0.85 0.2 200 / 0.3) 50%, oklch(0.88 0.28 145 / 0.3) 75%, transparent 100%)",
                 backgroundSize: "200% 100%",
               }}
             />
-            {/* scanline sweep */}
             <div className="pointer-events-none absolute inset-0 animate-scanline"
               style={{
                 background:
-                  "linear-gradient(180deg, transparent 0%, transparent 45%, oklch(0.85 0.2 200 / 0.35) 50%, transparent 55%, transparent 100%)",
+                  "linear-gradient(180deg, transparent 45%, oklch(0.85 0.2 200 / 0.3) 50%, transparent 55%)",
                 backgroundSize: "100% 300%",
               }}
             />
-            {/* radial pulse aura */}
             <div className="pointer-events-none absolute inset-0 animate-aura-pulse"
               style={{
                 background:
-                  "radial-gradient(circle at 50% 50%, oklch(0.65 0.3 300 / 0.35), transparent 65%)",
+                  "radial-gradient(circle at 50% 50%, oklch(0.65 0.3 300 / 0.3), transparent 65%)",
               }}
             />
             <div className="relative">
-              <div className="text-xs sm:text-sm uppercase tracking-[0.5em] neon-text-yellow mb-4 animate-flicker">
+              <div className="text-[10px] sm:text-xs uppercase tracking-[0.5em] neon-text-yellow mb-3 animate-flicker">
                 ✦ Presented By ✦
               </div>
               <h2 className="font-display font-black leading-none">
-                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-cyan animate-neon-pulse">
+                <span className="block text-3xl sm:text-5xl lg:text-6xl neon-text-cyan animate-neon-pulse">
                   COMPUTER
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-green mt-2 animate-neon-pulse-delay">
+                <span className="block text-3xl sm:text-5xl lg:text-6xl neon-text-green mt-1 animate-neon-pulse-delay">
                   SCIENCE
                 </span>
-                <span className="block text-2xl sm:text-4xl lg:text-5xl neon-text-pink mt-4 tracking-widest animate-flicker-slow">
+                <span className="block text-xl sm:text-3xl lg:text-4xl neon-text-pink mt-3 tracking-widest animate-flicker-slow">
                   ( DATA SCIENCE )
                 </span>
               </h2>
-              <div className="mt-5 flex items-center justify-center gap-3">
-                <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[var(--neon-purple)]" />
-                <span className="text-[10px] sm:text-xs uppercase tracking-[0.4em] neon-text-purple">
+              <div className="mt-3 flex items-center justify-center gap-2">
+                <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[var(--neon-purple)]" />
+                <span className="text-[10px] uppercase tracking-[0.4em] neon-text-purple">
                   Department
                 </span>
-                <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[var(--neon-purple)]" />
+                <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[var(--neon-purple)]" />
               </div>
             </div>
           </div>
+
+          {/* Highlighted Countdown */}
+          <BigCountdown phase={phase} target={countdownTarget} />
         </div>
       </section>
 
