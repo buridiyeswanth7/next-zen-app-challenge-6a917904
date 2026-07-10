@@ -119,6 +119,88 @@ function CountdownDisplay({ phase, target }: { phase: Phase; target: number }) {
   );
 }
 
+function BigCountdown({ phase, target }: { phase: Phase; target: number }) {
+  const now = useCountdown();
+  const label =
+    phase === "ended" ? "Event Ended" : phase === "before" ? "Hackathon Starts In" : "Ends In";
+  const accent =
+    phase === "ended" ? "pink" : phase === "before" ? "yellow" : "green";
+  const textCls =
+    accent === "pink" ? "neon-text-pink" : accent === "yellow" ? "neon-text-yellow" : "neon-text-green";
+  const borderCls =
+    accent === "pink" ? "neon-border-pink" : accent === "yellow" ? "neon-border-purple" : "neon-border-green";
+
+  const delta = now === null ? 0 : Math.max(0, target - now);
+  const { days, hours, minutes, seconds } = formatDelta(delta);
+  const ended = phase === "ended";
+
+  const Cell = ({ v, l }: { v: number | string; l: string }) => (
+    <div className="flex flex-col items-center min-w-[62px] sm:min-w-[78px]">
+      <div
+        className={`font-display font-black text-4xl sm:text-5xl lg:text-6xl ${textCls} tabular-nums animate-neon-pulse`}
+      >
+        {typeof v === "number" ? String(v).padStart(2, "0") : v}
+      </div>
+      <div className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-muted-foreground mt-1">
+        {l}
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      className={`relative flex-1 max-w-2xl px-5 sm:px-8 py-6 sm:py-7 rounded-3xl ${borderCls} bg-card/40 backdrop-blur-sm text-center overflow-hidden anime-aura`}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 animate-aura-pulse"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, oklch(0.88 0.28 145 / 0.25), transparent 65%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-50 animate-gradient-sweep"
+        style={{
+          background:
+            "linear-gradient(120deg, transparent 0%, oklch(0.85 0.2 200 / 0.25) 50%, transparent 100%)",
+          backgroundSize: "200% 100%",
+        }}
+      />
+      <div className="relative">
+        <div
+          className={`text-[10px] sm:text-xs uppercase tracking-[0.5em] ${textCls} mb-4 animate-flicker`}
+        >
+          ⏱ {label} ⏱
+        </div>
+        {ended || now === null ? (
+          <div
+            className={`font-display font-black text-3xl sm:text-4xl lg:text-5xl ${textCls} animate-neon-pulse`}
+          >
+            {now === null ? "Loading…" : "Registrations Closed"}
+          </div>
+        ) : (
+          <div className="flex items-end justify-center gap-3 sm:gap-5">
+            <Cell v={days} l="Days" />
+            <span className={`font-display text-3xl sm:text-4xl ${textCls} pb-3`}>:</span>
+            <Cell v={hours} l="Hours" />
+            <span className={`font-display text-3xl sm:text-4xl ${textCls} pb-3`}>:</span>
+            <Cell v={minutes} l="Mins" />
+            <span className={`font-display text-3xl sm:text-4xl ${textCls} pb-3`}>:</span>
+            <Cell v={seconds} l="Secs" />
+          </div>
+        )}
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-current opacity-60" />
+          <span className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
+            Aug 8 · 2 PM IST
+          </span>
+          <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-current opacity-60" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -162,57 +244,58 @@ function Index() {
         </div>
       </header>
 
-      {/* PRESENTED BY */}
-      <section className="max-w-7xl mx-auto px-6 pt-12">
-        <div className="flex justify-center">
-          <div className="relative px-6 sm:px-12 py-8 sm:py-10 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center animate-float overflow-hidden anime-aura">
-            {/* animated gradient sweep */}
-            <div className="pointer-events-none absolute inset-0 opacity-50 animate-gradient-sweep"
+      {/* PRESENTED BY + COUNTDOWN */}
+      <section className="max-w-7xl mx-auto px-6 pt-10">
+        <div className="flex flex-col lg:flex-row items-stretch justify-center gap-6">
+          {/* Presented By */}
+          <div className="relative flex-1 max-w-2xl px-5 sm:px-10 py-6 sm:py-7 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center overflow-hidden anime-aura">
+            <div className="pointer-events-none absolute inset-0 opacity-40 animate-gradient-sweep"
               style={{
                 background:
                   "linear-gradient(120deg, transparent 0%, oklch(0.72 0.32 340 / 0.3) 25%, oklch(0.85 0.2 200 / 0.3) 50%, oklch(0.88 0.28 145 / 0.3) 75%, transparent 100%)",
                 backgroundSize: "200% 100%",
               }}
             />
-            {/* scanline sweep */}
             <div className="pointer-events-none absolute inset-0 animate-scanline"
               style={{
                 background:
-                  "linear-gradient(180deg, transparent 0%, transparent 45%, oklch(0.85 0.2 200 / 0.35) 50%, transparent 55%, transparent 100%)",
+                  "linear-gradient(180deg, transparent 45%, oklch(0.85 0.2 200 / 0.3) 50%, transparent 55%)",
                 backgroundSize: "100% 300%",
               }}
             />
-            {/* radial pulse aura */}
             <div className="pointer-events-none absolute inset-0 animate-aura-pulse"
               style={{
                 background:
-                  "radial-gradient(circle at 50% 50%, oklch(0.65 0.3 300 / 0.35), transparent 65%)",
+                  "radial-gradient(circle at 50% 50%, oklch(0.65 0.3 300 / 0.3), transparent 65%)",
               }}
             />
             <div className="relative">
-              <div className="text-xs sm:text-sm uppercase tracking-[0.5em] neon-text-yellow mb-4 animate-flicker">
+              <div className="text-[10px] sm:text-xs uppercase tracking-[0.5em] neon-text-yellow mb-3 animate-flicker">
                 ✦ Presented By ✦
               </div>
               <h2 className="font-display font-black leading-none">
-                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-cyan animate-neon-pulse">
+                <span className="block text-3xl sm:text-5xl lg:text-6xl neon-text-cyan animate-neon-pulse">
                   COMPUTER
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-green mt-2 animate-neon-pulse-delay">
+                <span className="block text-3xl sm:text-5xl lg:text-6xl neon-text-green mt-1 animate-neon-pulse-delay">
                   SCIENCE
                 </span>
-                <span className="block text-2xl sm:text-4xl lg:text-5xl neon-text-pink mt-4 tracking-widest animate-flicker-slow">
+                <span className="block text-xl sm:text-3xl lg:text-4xl neon-text-pink mt-3 tracking-widest animate-flicker-slow">
                   ( DATA SCIENCE )
                 </span>
               </h2>
-              <div className="mt-5 flex items-center justify-center gap-3">
-                <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[var(--neon-purple)]" />
-                <span className="text-[10px] sm:text-xs uppercase tracking-[0.4em] neon-text-purple">
+              <div className="mt-3 flex items-center justify-center gap-2">
+                <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[var(--neon-purple)]" />
+                <span className="text-[10px] uppercase tracking-[0.4em] neon-text-purple">
                   Department
                 </span>
-                <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[var(--neon-purple)]" />
+                <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[var(--neon-purple)]" />
               </div>
             </div>
           </div>
+
+          {/* Highlighted Countdown */}
+          <BigCountdown phase={phase} target={countdownTarget} />
         </div>
       </section>
 
@@ -248,7 +331,6 @@ function Index() {
               </div>
             </div>
             <div className="mt-8 flex flex-wrap items-stretch gap-4">
-              <CountdownDisplay phase={phase} target={countdownTarget} />
               <RegisterButton disabled={registrationClosed} className="neon-btn inline-block">
                 Register Your Team →
               </RegisterButton>
