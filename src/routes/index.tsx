@@ -165,27 +165,42 @@ function Index() {
       {/* PRESENTED BY */}
       <section className="max-w-7xl mx-auto px-6 pt-12">
         <div className="flex justify-center">
-          <div className="relative px-6 sm:px-12 py-8 sm:py-10 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center animate-float overflow-hidden">
+          <div className="relative px-6 sm:px-12 py-8 sm:py-10 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center animate-float overflow-hidden anime-aura">
             {/* animated gradient sweep */}
-            <div className="pointer-events-none absolute inset-0 opacity-40 animate-gradient-sweep"
+            <div className="pointer-events-none absolute inset-0 opacity-50 animate-gradient-sweep"
               style={{
                 background:
-                  "linear-gradient(120deg, transparent 0%, oklch(0.72 0.32 340 / 0.25) 25%, oklch(0.85 0.2 200 / 0.25) 50%, oklch(0.88 0.28 145 / 0.25) 75%, transparent 100%)",
+                  "linear-gradient(120deg, transparent 0%, oklch(0.72 0.32 340 / 0.3) 25%, oklch(0.85 0.2 200 / 0.3) 50%, oklch(0.88 0.28 145 / 0.3) 75%, transparent 100%)",
                 backgroundSize: "200% 100%",
               }}
             />
+            {/* scanline sweep */}
+            <div className="pointer-events-none absolute inset-0 animate-scanline"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, transparent 45%, oklch(0.85 0.2 200 / 0.35) 50%, transparent 55%, transparent 100%)",
+                backgroundSize: "100% 300%",
+              }}
+            />
+            {/* radial pulse aura */}
+            <div className="pointer-events-none absolute inset-0 animate-aura-pulse"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 50%, oklch(0.65 0.3 300 / 0.35), transparent 65%)",
+              }}
+            />
             <div className="relative">
-              <div className="text-xs sm:text-sm uppercase tracking-[0.5em] neon-text-yellow mb-4 animate-pulse-glow">
+              <div className="text-xs sm:text-sm uppercase tracking-[0.5em] neon-text-yellow mb-4 animate-flicker">
                 ✦ Presented By ✦
               </div>
               <h2 className="font-display font-black leading-none">
-                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-cyan">
+                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-cyan animate-neon-pulse">
                   COMPUTER
                 </span>
-                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-green mt-2">
+                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-green mt-2 animate-neon-pulse-delay">
                   SCIENCE
                 </span>
-                <span className="block text-2xl sm:text-4xl lg:text-5xl neon-text-pink mt-4 tracking-widest">
+                <span className="block text-2xl sm:text-4xl lg:text-5xl neon-text-pink mt-4 tracking-widest animate-flicker-slow">
                   ( DATA SCIENCE )
                 </span>
               </h2>
