@@ -163,17 +163,39 @@ function Index() {
       </header>
 
       {/* PRESENTED BY */}
-      <section className="max-w-7xl mx-auto px-6 pt-10">
+      <section className="max-w-7xl mx-auto px-6 pt-12">
         <div className="flex justify-center">
-          <div className="relative px-8 py-5 rounded-2xl neon-border-cyan bg-card/50 backdrop-blur-sm text-center animate-pulse-glow">
-            <div className="text-[10px] sm:text-xs uppercase tracking-[0.4em] text-muted-foreground mb-2">
-              Presented By
-            </div>
-            <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-black neon-text-cyan leading-tight">
-              Computer Science
-            </div>
-            <div className="font-display text-lg sm:text-xl lg:text-2xl font-bold neon-text-pink mt-1 tracking-wider">
-              (Data Science)
+          <div className="relative px-6 sm:px-12 py-8 sm:py-10 rounded-3xl neon-border-purple bg-card/40 backdrop-blur-sm text-center animate-float overflow-hidden">
+            {/* animated gradient sweep */}
+            <div className="pointer-events-none absolute inset-0 opacity-40 animate-gradient-sweep"
+              style={{
+                background:
+                  "linear-gradient(120deg, transparent 0%, oklch(0.72 0.32 340 / 0.25) 25%, oklch(0.85 0.2 200 / 0.25) 50%, oklch(0.88 0.28 145 / 0.25) 75%, transparent 100%)",
+                backgroundSize: "200% 100%",
+              }}
+            />
+            <div className="relative">
+              <div className="text-xs sm:text-sm uppercase tracking-[0.5em] neon-text-yellow mb-4 animate-pulse-glow">
+                ✦ Presented By ✦
+              </div>
+              <h2 className="font-display font-black leading-none">
+                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-cyan">
+                  COMPUTER
+                </span>
+                <span className="block text-4xl sm:text-6xl lg:text-7xl neon-text-green mt-2">
+                  SCIENCE
+                </span>
+                <span className="block text-2xl sm:text-4xl lg:text-5xl neon-text-pink mt-4 tracking-widest">
+                  ( DATA SCIENCE )
+                </span>
+              </h2>
+              <div className="mt-5 flex items-center justify-center gap-3">
+                <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[var(--neon-purple)]" />
+                <span className="text-[10px] sm:text-xs uppercase tracking-[0.4em] neon-text-purple">
+                  Department
+                </span>
+                <span className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[var(--neon-purple)]" />
+              </div>
             </div>
           </div>
         </div>
