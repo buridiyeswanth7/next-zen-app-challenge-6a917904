@@ -119,6 +119,88 @@ function CountdownDisplay({ phase, target }: { phase: Phase; target: number }) {
   );
 }
 
+function BigCountdown({ phase, target }: { phase: Phase; target: number }) {
+  const now = useCountdown();
+  const label =
+    phase === "ended" ? "Event Ended" : phase === "before" ? "Hackathon Starts In" : "Ends In";
+  const accent =
+    phase === "ended" ? "pink" : phase === "before" ? "yellow" : "green";
+  const textCls =
+    accent === "pink" ? "neon-text-pink" : accent === "yellow" ? "neon-text-yellow" : "neon-text-green";
+  const borderCls =
+    accent === "pink" ? "neon-border-pink" : accent === "yellow" ? "neon-border-purple" : "neon-border-green";
+
+  const delta = now === null ? 0 : Math.max(0, target - now);
+  const { days, hours, minutes, seconds } = formatDelta(delta);
+  const ended = phase === "ended";
+
+  const Cell = ({ v, l }: { v: number | string; l: string }) => (
+    <div className="flex flex-col items-center min-w-[62px] sm:min-w-[78px]">
+      <div
+        className={`font-display font-black text-4xl sm:text-5xl lg:text-6xl ${textCls} tabular-nums animate-neon-pulse`}
+      >
+        {typeof v === "number" ? String(v).padStart(2, "0") : v}
+      </div>
+      <div className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-muted-foreground mt-1">
+        {l}
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      className={`relative flex-1 max-w-2xl px-5 sm:px-8 py-6 sm:py-7 rounded-3xl ${borderCls} bg-card/40 backdrop-blur-sm text-center overflow-hidden anime-aura`}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 animate-aura-pulse"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, oklch(0.88 0.28 145 / 0.25), transparent 65%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-50 animate-gradient-sweep"
+        style={{
+          background:
+            "linear-gradient(120deg, transparent 0%, oklch(0.85 0.2 200 / 0.25) 50%, transparent 100%)",
+          backgroundSize: "200% 100%",
+        }}
+      />
+      <div className="relative">
+        <div
+          className={`text-[10px] sm:text-xs uppercase tracking-[0.5em] ${textCls} mb-4 animate-flicker`}
+        >
+          ⏱ {label} ⏱
+        </div>
+        {ended || now === null ? (
+          <div
+            className={`font-display font-black text-3xl sm:text-4xl lg:text-5xl ${textCls} animate-neon-pulse`}
+          >
+            {now === null ? "Loading…" : "Registrations Closed"}
+          </div>
+        ) : (
+          <div className="flex items-end justify-center gap-3 sm:gap-5">
+            <Cell v={days} l="Days" />
+            <span className={`font-display text-3xl sm:text-4xl ${textCls} pb-3`}>:</span>
+            <Cell v={hours} l="Hours" />
+            <span className={`font-display text-3xl sm:text-4xl ${textCls} pb-3`}>:</span>
+            <Cell v={minutes} l="Mins" />
+            <span className={`font-display text-3xl sm:text-4xl ${textCls} pb-3`}>:</span>
+            <Cell v={seconds} l="Secs" />
+          </div>
+        )}
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-current opacity-60" />
+          <span className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
+            Aug 8 · 2 PM IST
+          </span>
+          <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-current opacity-60" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
